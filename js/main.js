@@ -65,7 +65,7 @@ if (card) {
 gsap.utils.toArray('[data-reveal]').forEach(el => {
   gsap.to(el, { opacity: 1, y: 0, duration: 1.2, ease, scrollTrigger: { trigger: el, start: 'top 88%' } });
 });
-gsap.utils.toArray('.section .split, .motto .split, .hstrip .split, .reviews .split, .footer .split').forEach(el => {
+gsap.utils.toArray('.section .split, .motto .split, .reviews .split, .footer .split').forEach(el => {
   gsap.to(el.querySelectorAll('.line > span'), { y: 0, duration: 1.3, stagger: .1, ease, scrollTrigger: { trigger: el, start: 'top 85%' } });
 });
 
@@ -125,14 +125,23 @@ if (rTrack) {
   rTrack.addEventListener('ended', stopped, true);
 }
 
-// ---- Horizontal pinned strip ----
-const strip = document.querySelector('.hstrip__track');
-if (strip) {
-  gsap.to(strip, {
-    x: () => -(strip.scrollWidth - innerWidth), ease: 'none',
-    scrollTrigger: { trigger: '.hstrip', pin: true, scrub: 1, start: 'top top', end: () => '+=' + (strip.scrollWidth - innerWidth), invalidateOnRefresh: true }
-  });
-}
+// ---- One page: menu links glide to their section; the underline follows the section on screen ----
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const id = a.getAttribute('href'); if (id.length < 2) return;
+  const target = document.querySelector(id); if (!target) return;
+  e.preventDefault();
+  lenis.scrollTo(target, { duration: 1.4 });
+  history.replaceState(null, '', id);
+});
+const spyIds = ['home', 'course', 'contact'].filter(id => document.getElementById(id));
+const navLinks = [...document.querySelectorAll('.nav__links a')];
+const spy = () => {
+  let current = spyIds[0];
+  spyIds.forEach(id => { if (document.getElementById(id).getBoundingClientRect().top <= innerHeight * .45) current = id; });
+  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+};
+if (spyIds.length) { lenis.on('scroll', spy); ['scroll', 'resize', 'load', 'hashchange'].forEach(ev => addEventListener(ev, spy, { passive: true })); spy(); }
 
 // ---- Topic rows stagger ----
 gsap.utils.toArray('.topic').forEach((row, i) => {
