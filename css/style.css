@@ -258,8 +258,8 @@ img { display: block; max-width: 100%; }
   .hcard h3 { font-size: 22px; }
   .steps { grid-template-columns: 1fr; }
   .topic { grid-template-columns: 40px 1fr 20px; gap: 10px; padding: 14px 0; }
-  .nav__links { gap: 14px; padding: 12px 16px; font-size: 10px; letter-spacing: .1em; }
-  .logo { width: 62px; }
+  .nav__links { gap: 10px; padding: 11px 14px; font-size: 9.5px; letter-spacing: .06em; }
+  .logo { width: 54px; flex: none; }
   .review { height: 320px; margin-right: 16px; }
   .review__media video { max-width: 78vw; }   /* wide video: crop the sides on phones, face stays centred */
 }

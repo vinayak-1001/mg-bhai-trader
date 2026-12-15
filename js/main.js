@@ -134,7 +134,7 @@ document.addEventListener('click', e => {
   lenis.scrollTo(target, { duration: 1.4 });
   history.replaceState(null, '', id);
 });
-const spyIds = ['home', 'course', 'contact'].filter(id => document.getElementById(id));
+const spyIds = ['home', 'course', 'reviews', 'contact'].filter(id => document.getElementById(id));
 const navLinks = [...document.querySelectorAll('.nav__links a')];
 const spy = () => {
   let current = spyIds[0];
