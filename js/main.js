@@ -7,7 +7,7 @@ const CONFIG = {
 };
 // ==================================================================
 
-const waText = encodeURIComponent('Hi, I want to buy the course');
+const waText = encodeURIComponent('Hey, I want to enroll in the course');
 document.querySelectorAll('[data-wa]').forEach(a => { a.href = `https://wa.me/${CONFIG.whatsapp}?text=${waText}`; a.target = '_blank'; a.rel = 'noopener'; });
 document.querySelectorAll('[data-wa-text]').forEach(el => el.textContent = '+' + CONFIG.whatsapp.replace(/^(\d{2})(\d{5})(\d{5})$/, '$1 $2 $3'));
 document.querySelectorAll('[data-mail]').forEach(a => a.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('MG Course enquiry')}`);
